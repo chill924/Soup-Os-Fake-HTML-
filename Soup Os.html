@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soup OS</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:black;
+}
+
+/* LOGIN */
+
+#loginScreen{
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),
+    url("https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1920")
+    center/cover;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+
+    width:380px;
+
+    padding:35px;
+
+    border-radius:35px;
+
+    background:rgba(15,15,20,.72);
+
+    backdrop-filter:blur(30px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:white;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.55);
+}
+
+.login-box h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:48px;
+}
+
+.login-box input{
+
+    width:100%;
+
+    padding:16px;
+
+    margin:10px 0;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    outline:none;
+}
+
+.login-box button{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-top:14px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(45deg,#2563eb,#7c3aed);
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.login-box button:hover{
+    transform:scale(1.03);
+}
+
+/* DESKTOP */
+
+#desktop{
+
+    display:none;
+
+    width:100vw;
+    height:100vh;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1920")
+    center/cover;
+}
+
+/* TOPBAR */
+
+.topbar{
+
+    position:absolute;
+
+    top:0;
+
+    width:100%;
+    height:70px;
+
+    background:rgba(10,10,15,.45);
+
+    backdrop-filter:blur(20px);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 25px;
+
+    color:white;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+}
+
+/* APPS */
+
+.apps{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:30px;
+
+    padding:110px 35px;
+}
+
+.app{
+
+    width:110px;
+
+    text-align:center;
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.app:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+
+    width:90px;
+    height:90px;
+
+    margin:auto;
+    margin-bottom:10px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:38px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.4);
+}
+
+/* WIDGETS */
+
+.widgets{
+
+    position:absolute;
+
+    top:100px;
+    right:30px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:20px;
+}
+
+.widget{
+
+    width:280px;
+
+    padding:20px;
+
+    border-radius:28px;
+
+    background:rgba(15,15,20,.55);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:white;
+}
+
+/* DOCK */
+
+.dock{
+
+    position:absolute;
+
+    bottom:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    gap:18px;
+
+    padding:16px 22px;
+
+    border-radius:35px;
+
+    background:rgba(15,15,20,.58);
+
+    backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.dock-icon{
+
+    width:65px;
+    height:65px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.06);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.dock-icon:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.08);
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(59,130,246,.45),
+    rgba(124,58,237,.35)
+    );
+}
+
+/* WINDOWS */
+
+.window{
+
+    position:absolute;
+
+    width:760px;
+    height:470px;
+
+    top:90px;
+    left:160px;
+
+    background:rgba(10,10,15,.85);
+
+    backdrop-filter:blur(30px);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    display:none;
+
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.window-top{
+
+    height:65px;
+
+    background:rgba(255,255,255,.04);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 20px;
+
+    color:white;
+}
+
+.close-btn{
+
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#ef4444;
+
+    color:white;
+
+    cursor:pointer;
+}
+
+/* FILES */
+
+.files-grid{
+
+    padding:25px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+}
+
+.file{
+
+    height:120px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.05);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    gap:10px;
+}
+
+/* SETTINGS */
+
+.settings-layout{
+    display:flex;
+    height:100%;
+}
+
+.settings-sidebar{
+
+    width:220px;
+
+    background:rgba(255,255,255,.03);
+
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:12px;
+}
+
+.settings-btn{
+
+    padding:15px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.05);
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.settings-content{
+
+    flex:1;
+
+    padding:30px;
+
+    color:white;
+}
+
+.wallpapers{
+    display:flex;
+    gap:15px;
+    margin-top:20px;
+}
+
+.wall{
+
+    width:120px;
+    height:80px;
+
+    border-radius:18px;
+
+    cursor:pointer;
+}
+
+/* GAME */
+
+#gameArea{
+
+    position:relative;
+
+    width:100%;
+    height:320px;
+
+    margin-top:20px;
+
+    background:rgba(255,255,255,.04);
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.ball{
+
+    position:absolute;
+
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle at top,#60a5fa,#2563eb);
+
+    cursor:pointer;
+
+    animation:pop .5s;
+}
+
+@keyframes pop{
+
+    from{
+        transform:scale(0);
+    }
+
+    to{
+        transform:scale(1);
+    }
+}
+
+/* SWITCH USER */
+
+#switchUser{
+
+    position:absolute;
+
+    right:25px;
+    bottom:25px;
+
+    width:72px;
+    height:72px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(45deg,#7c3aed,#ec4899);
+
+    color:white;
+
+    font-size:28px;
+
+    cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginScreen">
+
+    <div class="login-box">
+
+        <h1>Soup OS</h1>
+
+        <input type="text"
+        id="username"
+        placeholder="Пользователь">
+
+        <input type="password"
+        id="password"
+        placeholder="Пароль">
+
+        <button onclick="register()">
+            Создать аккаунт
+        </button>
+
+        <button onclick="login()">
+            Войти
+        </button>
+
+    </div>
+
+</div>
+
+<!-- DESKTOP -->
+
+<div id="desktop">
+
+    <div class="topbar">
+
+        <div class="logo"
+        id="welcome">
+            Soup OS
+        </div>
+
+        <div id="clock"></div>
+
+    </div>
+
+    <!-- APPS -->
+
+    <div class="apps">
+
+        <div class="app"
+        onclick="window.open('https://google.com')">
+
+            <div class="icon">🌐</div>
+
+            <p>Google</p>
+
+        </div>
+
+        <div class="app"
+        onclick="window.open('https://youtube.com')">
+
+            <div class="icon">▶</div>
+
+            <p>YouTube</p>
+
+        </div>
+
+        <div class="app"
+        onclick="window.open('https://chat.openai.com')">
+
+            <div class="icon">🤖</div>
+
+            <p>AI</p>
+
+        </div>
+
+        <div class="app"
+        onclick="openFiles()">
+
+            <div class="icon">📁</div>
+
+            <p>Files</p>
+
+        </div>
+
+        <div class="app"
+        onclick="openSettings()">
+
+            <div class="icon">⚙</div>
+
+            <p>Settings</p>
+
+        </div>
+
+        <div class="app"
+        onclick="openGame()">
+
+            <div class="icon">🎮</div>
+
+            <p>Ball Game</p>
+
+        </div>
+
+    </div>
+
+    <!-- WIDGETS -->
+
+    <div class="widgets">
+
+        <div class="widget">
+
+            <h3>🕒 Время</h3>
+
+            <h1 id="bigClock"></h1>
+
+        </div>
+
+        <div class="widget">
+
+            <h3>📊 Система</h3>
+
+            <p>CPU: 21%</p>
+
+            <p>RAM: 43%</p>
+
+        </div>
+
+    </div>
+
+    <!-- DOCK -->
+
+    <div class="dock">
+
+        <div class="dock-icon"
+        onclick="window.open('https://google.com')">
+            🌐
+        </div>
+
+        <div class="dock-icon"
+        onclick="window.open('https://youtube.com')">
+            ▶
+        </div>
+
+        <div class="dock-icon"
+        onclick="openFiles()">
+            📂
+        </div>
+
+        <div class="dock-icon"
+        onclick="openSettings()">
+            ⚙
+        </div>
+
+        <div class="dock-icon"
+        onclick="openGame()">
+            🎮
+        </div>
+
+    </div>
+
+    <!-- FILES -->
+
+    <div class="window"
+    id="filesWindow">
+
+        <div class="window-top">
+
+            <h2>Файлы</h2>
+
+            <button class="close-btn"
+            onclick="closeWindow('filesWindow')">
+                ✕
+            </button>
+
+        </div>
+
+        <div class="files-grid">
+
+            <div class="file">
+
+                <div style="font-size:42px;">📄</div>
+
+                <p>notes.txt</p>
+
+            </div>
+
+            <div class="file">
+
+                <div style="font-size:42px;">🎵</div>
+
+                <p>music.mp3</p>
+
+            </div>
+
+            <div class="file">
+
+                <div style="font-size:42px;">🎬</div>
+
+                <p>video.mp4</p>
+
+            </div>
+
+            <div class="file">
+
+                <div style="font-size:42px;">🖼</div>
+
+                <p>image.png</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SETTINGS -->
+
+    <div class="window"
+    id="settingsWindow">
+
+        <div class="window-top">
+
+            <h2>Настройки</h2>
+
+            <button class="close-btn"
+            onclick="closeWindow('settingsWindow')">
+                ✕
+            </button>
+
+        </div>
+
+        <div class="settings-layout">
+
+            <div class="settings-sidebar">
+
+                <div class="settings-btn"
+                onclick="openSettingsTab('wallpapers')">
+                    🎨 Обои
+                </div>
+
+                <div class="settings-btn"
+                onclick="openSettingsTab('sound')">
+                    🔊 Звук
+                </div>
+
+                <div class="settings-btn"
+                onclick="openSettingsTab('system')">
+                    💻 Система
+                </div>
+
+            </div>
+
+            <div class="settings-content"
+            id="settingsContent">
+
+                <h2>🎨 Обои</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GAME -->
+
+    <div class="window"
+    id="gameWindow">
+
+        <div class="window-top">
+
+            <h2>Ball Game</h2>
+
+            <button class="close-btn"
+            onclick="closeWindow('gameWindow')">
+                ✕
+            </button>
+
+        </div>
+
+        <div style="padding:25px;color:white;">
+
+            <h2>
+                Побед: <span id="score">0</span>/10
+            </h2>
+
+            <br>
+
+            <button
+            onclick="startGame()"
+            style="
+            padding:14px 20px;
+            border:none;
+            border-radius:16px;
+            background:#2563eb;
+            color:white;
+            cursor:pointer;
+            ">
+
+                Начать игру
+
+            </button>
+
+            <br><br>
+
+            <div id="gameStatus">
+                Лопни 10 шариков
+            </div>
+
+            <div id="premium"
+            style="
+            display:none;
+            margin-top:15px;
+            color:#facc15;
+            font-size:20px;
+            ">
+
+                ⭐ Premium получен
+
+            </div>
+
+            <div id="gameArea"></div>
+
+        </div>
+
+    </div>
+
+    <!-- SWITCH -->
+
+    <button id="switchUser"
+    onclick="logout()">
+        ⇄
+    </button>
+
+</div>
+
+<script>
+
+/* REGISTER */
+
+function register(){
+
+    let username =
+    document.getElementById("username").value.trim();
+
+    let password =
+    document.getElementById("password").value.trim();
+
+    if(!username || !password){
+        showMessage("Введите логин и пароль");
+        return;
+    }
+
+    let exists =
+    localStorage.getItem("user_" + username);
+
+    if(exists){
+        showMessage("Аккаунт уже существует");
+        return;
+    }
+
+    localStorage.setItem(
+        "user_" + username,
+        password
+    );
+
+    showMessage("Аккаунт создан");
+}
+
+/* LOGIN */
+
+function login(){
+
+    let username =
+    document.getElementById("username").value.trim();
+
+    let password =
+    document.getElementById("password").value.trim();
+
+    let saved =
+    localStorage.getItem("user_" + username);
+
+    if(saved === null){
+        showMessage("Такого аккаунта нет");
+        return;
+    }
+
+    if(saved !== password){
+        showMessage("Неверный пароль");
+        return;
+    }
+
+    document.getElementById("loginScreen")
+    .style.display = "none";
+
+    document.getElementById("desktop")
+    .style.display = "block";
+
+    document.getElementById("welcome")
+    .innerText =
+    "Soup OS • " + username;
+
+    showMessage("Добро пожаловать");
+}
+
+/* LOGOUT */
+
+function logout(){
+
+    document.getElementById("desktop")
+    .style.display = "none";
+
+    document.getElementById("loginScreen")
+    .style.display = "flex";
+
+    closeAllWindows();
+}
+
+/* CLOCK */
+
+function updateClock(){
+
+    let now = new Date();
+
+    let time =
+    now.getHours().toString().padStart(2,'0')
+    + ":" +
+    now.getMinutes().toString().padStart(2,'0');
+
+    document.getElementById("clock")
+    .innerText = time;
+
+    document.getElementById("bigClock")
+    .innerText = time;
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+/* WINDOWS */
+
+function openFiles(){
+
+    closeAllWindows();
+
+    document.getElementById("filesWindow")
+    .style.display = "block";
+}
+
+function openSettings(){
+
+    closeAllWindows();
+
+    document.getElementById("settingsWindow")
+    .style.display = "block";
+}
+
+function openGame(){
+
+    closeAllWindows();
+
+    document.getElementById("gameWindow")
+    .style.display = "block";
+}
+
+function closeWindow(id){
+
+    document.getElementById(id)
+    .style.display = "none";
+}
+
+function closeAllWindows(){
+
+    let windows =
+    document.querySelectorAll(".window");
+
+    windows.forEach(win => {
+
+        win.style.display = "none";
+    });
+}
+
+/* SETTINGS */
+
+function openSettingsTab(tab){
+
+    let content =
+    document.getElementById("settingsContent");
+
+    if(tab === "wallpapers"){
+
+        content.innerHTML = `
+
+        <h2>🎨 Обои</h2>
+
+        <div class="wallpapers">
+
+            <div class="wall"
+            style="
+            background:url('https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=600') center/cover"
+            onclick="setWallpaper(1)">
+            </div>
+
+            <div class="wall"
+            style="
+            background:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=600') center/cover"
+            onclick="setWallpaper(2)">
+            </div>
+
+            <div class="wall"
+            style="
+            background:url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600') center/cover"
+            onclick="setWallpaper(3)">
+            </div>
+
+        </div>
+        `;
+    }
+
+    if(tab === "sound"){
+
+        content.innerHTML = `
+
+        <h2>🔊 Звук</h2>
+
+        <br>
+
+        <input type="range"
+        value="80"
+        style="width:100%;">
+
+        `;
+    }
+
+    if(tab === "system"){
+
+        content.innerHTML = `
+
+        <h2>💻 Система</h2>
+
+        <br>
+
+        <p>Soup OS v2</p>
+
+        <br>
+
+        <p>RAM: 16GB</p>
+
+        <p>CPU: Intel i7</p>
+
+        <p>GPU: RTX 4070</p>
+        `;
+    }
+}
+
+/* WALLPAPER */
+
+function setWallpaper(id){
+
+    let desktop =
+    document.getElementById("desktop");
+
+    if(id == 1){
+
+        desktop.style.background =
+        "linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1920') center/cover";
+    }
+
+    if(id == 2){
+
+        desktop.style.background =
+        "linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1920') center/cover";
+    }
+
+    if(id == 3){
+
+        desktop.style.background =
+        "linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url('https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1920') center/cover";
+    }
+}
+
+/* MESSAGE */
+
+function showMessage(text){
+
+    let msg =
+    document.createElement("div");
+
+    msg.innerText = text;
+
+    msg.style.position = "fixed";
+
+    msg.style.top = "20px";
+
+    msg.style.left = "50%";
+
+    msg.style.transform =
+    "translateX(-50%)";
+
+    msg.style.padding =
+    "15px 25px";
+
+    msg.style.background =
+    "rgba(15,15,20,.85)";
+
+    msg.style.color = "white";
+
+    msg.style.borderRadius =
+    "18px";
+
+    msg.style.zIndex = "99999";
+
+    document.body.appendChild(msg);
+
+    setTimeout(() => {
+
+        msg.remove();
+
+    }, 2500);
+}
+
+/* GAME */
+
+let score = 0;
+
+function spawnBall(){
+
+    let area =
+    document.getElementById("gameArea");
+
+    let ball =
+    document.createElement("div");
+
+    ball.className = "ball";
+
+    let x =
+    Math.random() * 600;
+
+    let y =
+    Math.random() * 220;
+
+    ball.style.left = x + "px";
+
+    ball.style.top = y + "px";
+
+    ball.onclick = function(){
+
+        score++;
+
+        document.getElementById("score")
+        .innerText = score;
+
+        ball.remove();
+
+        if(score >= 10){
+
+            document.getElementById("gameStatus")
+            .innerHTML =
+            "🏆 Победа";
+
+            document.getElementById("premium")
+            .style.display = "block";
+
+        }else{
+
+            spawnBall();
+        }
+    };
+
+    area.appendChild(ball);
+}
+
+function startGame(){
+
+    score = 0;
+
+    document.getElementById("score")
+    .innerText = "0";
+
+    document.getElementById("premium")
+    .style.display = "none";
+
+    let area =
+    document.getElementById("gameArea");
+
+    area.innerHTML = "";
+
+    spawnBall();
+}
+
+</script>
+
+</body>
+</html>
